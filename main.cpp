@@ -217,7 +217,7 @@ void addNewGift(Gift*& head, Gift* newGift)
 void readGeneralElfKidList()
 {
     for (GeneralElf* elf : generalElfKidList) {
-        generalElfKidList.clear();
+        delete elf; 
     }
     generalElfKidList.clear();
     std::ifstream ffg("gifts.txt");
@@ -404,7 +404,7 @@ int main()
         }
     }
     delete user;
-    for (User* u : users) {
+    for (User* u : UserList) {
         delete u;
     }
     for (GeneralElf* gelf : generalElfKidList) {
