@@ -404,7 +404,7 @@ int main()
         }
     }
     delete user;
-    for (User* u : UserList) {
+    for (User* u : usersList) {
         delete u;
     }
     for (GeneralElf* gelf : generalElfKidList) {
