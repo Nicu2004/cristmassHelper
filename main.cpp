@@ -135,6 +135,7 @@ void ChangeExistingElfPassword(){
 void disableElfAccount(){
     string name;
     cout<<"Enter elf name";
+    cin>>name;
     list<User*>::iterator elfItr = usersList.begin();
     while(elfItr!=usersList.end())
     {
@@ -215,6 +216,9 @@ void addNewGift(Gift*& head, Gift* newGift)
 }
 void readGeneralElfKidList()
 {
+    for (GeneralElf* elf : generalElfKidList) {
+        generalElfKidList.clear();
+    }
     generalElfKidList.clear();
     std::ifstream ffg("gifts.txt");
     if(!ffg.is_open())
@@ -361,13 +365,13 @@ void saveNewElfData()
     list<User*>::iterator elfItr = usersList.begin();
     while(elfItr!=usersList.end())
     {
-        ffg<<(*elfItr)->getName()<<" "<<(*elfItr)->getPassword()<<" "<<(*elfItr)->getStatus()<<" "<<(*elfItr)->getActivity()<<std::endl;
+        ffg<<(*elfItr)->getName()<<" "<<xorCipher((*elfItr)->getPassword(), 10  )<<" "<<(*elfItr)->getStatus()<<" "<<(*elfItr)->getActivity()<<std::endl;
         elfItr++;
     }
 }
 int main()
 {
-    list<User*> users;
+    list<User*> users;  
     User *user = nullptr;
     while(user==nullptr)
     {
@@ -379,7 +383,6 @@ int main()
                 loadElfs();
                 DoAdminStuff(user);
                 saveNewElfData();
-                delete(user);
             }
             else{
                 if((user)->getActivity()==1) {
@@ -399,6 +402,13 @@ int main()
         else{
             cout<<"User not found\n";
         }
+    }
+    delete user;
+    for (User* u : users) {
+        delete u;
+    }
+    for (GeneralElf* gelf : generalElfKidList) {
+        delete gelf;
     }
     return 0;
 }

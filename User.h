@@ -69,7 +69,6 @@ User* logInUser(std::list<User*>& users)
             {
                 std::cout << "ENTER PASSWORD: ";
                 SetStdinEcho(false);
-                cout<<xorCipher(StoredPassword, 10)<<std::endl;
                 std::getline(std::cin, inputPassword);
                 SetStdinEcho(true);
                 std::cout << std::endl;

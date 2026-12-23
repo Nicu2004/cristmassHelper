@@ -32,7 +32,7 @@ class Kid
         }
         ~Kid(){
             delete giftList;
-            delete giftList;
+            delete next;
         }
 };
 #endif
